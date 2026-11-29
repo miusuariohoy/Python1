@@ -347,7 +347,7 @@
 <div id="acceso-dni" hidden>
     <div class="dni-caja">
         <h2>Ingresá tus datos</h2>
-        <p>Entrá con DNI, apellido, nombre y curso. Quedan guardados en este navegador y se usan en las entregas y en las evaluaciones, junto con la fecha y hora.</p>
+        <p>Entrá con DNI, apellido, nombre y curso cada vez que abras la página. No quedan guardados en el navegador: si otra persona usa la máquina, se le pedirán sus propios datos.</p>
         <form id="form-dni">
             <label for="dni">DNI (sin puntos)</label>
             <input id="dni" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 30123456" maxlength="11">
@@ -365,7 +365,7 @@
 
 <div id="barra-alumno" class="barra-alumno" hidden>
     <span id="dni-badge"></span>
-    <button id="cambiar-datos" type="button">Cambiar datos</button>
+    <button id="cambiar-datos" type="button">Cambiar alumno</button>
 </div>
 
 
@@ -2646,7 +2646,7 @@ window.reiniciarQuiz = function (contId, bannerId) {
 </script>
 
 <script src="config.js?v=1"></script>
-<script src="entregas.js?v=2"></script>
+<script src="entregas.js?v=3"></script>
 </body>
 </html>
 

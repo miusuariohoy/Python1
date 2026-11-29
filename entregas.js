@@ -11,42 +11,34 @@
 (function () {
     'use strict';
 
-    var CLAVE_DNI = 'py_alumno_dni';
-    var CLAVE_PERFIL = 'py_alumno_perfil_';
     var CLAVE_ENTREGAS = 'py_entregas_';
     var cfg = window.CONFIG || {};
+    var alumno = { dni: '', apellido: '', nombre: '', curso: '' };
 
     function $(selector, raiz) { return (raiz || document).querySelector(selector); }
     function $$(selector, raiz) {
         return Array.prototype.slice.call((raiz || document).querySelectorAll(selector));
     }
 
-    function dni() {
-        try { return localStorage.getItem(CLAVE_DNI) || ''; } catch (e) { return ''; }
-    }
-
-    function guardarDni(valor) {
-        try { localStorage.setItem(CLAVE_DNI, valor); } catch (e) { /* sin storage */ }
-    }
-
-    function leerPerfil(valor) {
+    function borrarIdentidadGuardada() {
         try {
-            var raw = localStorage.getItem(CLAVE_PERFIL + valor);
-            return raw ? JSON.parse(raw) : {};
-        } catch (e) { return {}; }
-    }
-
-    function guardarPerfil(valor, datos) {
-        try {
-            localStorage.setItem(CLAVE_PERFIL + valor, JSON.stringify({
-                apellido: datos.apellido,
-                nombre: datos.nombre,
-                curso: datos.curso
-            }));
+            localStorage.removeItem('py_alumno_dni');
+            var i = 0;
+            while (i < localStorage.length) {
+                var clave = localStorage.key(i);
+                if (clave && clave.indexOf('py_alumno_perfil_') === 0) {
+                    localStorage.removeItem(clave);
+                } else {
+                    i++;
+                }
+            }
         } catch (e) { /* sin storage */ }
     }
 
+    function dni() { return alumno.dni; }
+
     function leerEntregas() {
+        if (!dni()) return {};
         try {
             var raw = localStorage.getItem(CLAVE_ENTREGAS + dni());
             return raw ? JSON.parse(raw) : {};
@@ -54,6 +46,7 @@
     }
 
     function guardarEntregas(datos) {
+        if (!dni()) return;
         try { localStorage.setItem(CLAVE_ENTREGAS + dni(), JSON.stringify(datos)); } catch (e) { /* sin storage */ }
     }
 
@@ -152,7 +145,7 @@
         });
     }
 
-    /* ---------- Acceso con DNI ---------- */
+    /* ---------- Acceso con DNI (siempre, en cada apertura) ---------- */
     function actualizarBarra() {
         var barra = $('#barra-alumno');
         var badge = $('#dni-badge');
@@ -160,15 +153,18 @@
         if (barra) barra.hidden = !valor;
         if (!badge) return;
         if (!valor) { badge.textContent = ''; return; }
-        var p = leerPerfil(valor);
-        var nombre = [p.apellido, p.nombre].filter(Boolean).join(', ');
+        var nombre = [alumno.apellido, alumno.nombre].filter(Boolean).join(', ');
         badge.textContent = (nombre ? nombre + ' · ' : '') + 'DNI ••••' + valor.slice(-4);
     }
 
-    function initAcceso() {
+    function initAcceso(después) {
         var overlay = $('#acceso-dni');
         var form = $('#form-dni');
-        if (!overlay || !form) { actualizarBarra(); return; }
+        if (!overlay || !form) {
+            actualizarBarra();
+            if (typeof después === 'function') después();
+            return;
+        }
 
         var campoDni = $('#dni');
         var campoApellido = $('#dni-apellido');
@@ -176,19 +172,11 @@
         var campoCurso = $('#dni-curso');
         var error = $('#dni-error');
 
-        overlay.hidden = !!dni();
+        [campoDni, campoApellido, campoNombre, campoCurso].forEach(function (el) {
+            if (el) el.value = '';
+        });
+        overlay.hidden = false;
         actualizarBarra();
-
-        if (campoDni) {
-            campoDni.addEventListener('input', function () {
-                var valor = campoDni.value.replace(/[\s.\-]/g, '');
-                if (!/^\d{7,9}$/.test(valor)) return;
-                var p = leerPerfil(valor);
-                if (campoApellido && p.apellido) campoApellido.value = p.apellido;
-                if (campoNombre && p.nombre) campoNombre.value = p.nombre;
-                if (campoCurso && p.curso) campoCurso.value = p.curso;
-            });
-        }
 
         form.addEventListener('submit', function (ev) {
             ev.preventDefault();
@@ -210,17 +198,22 @@
                 else if (campoCurso) campoCurso.focus();
                 return;
             }
-            guardarDni(valor);
-            guardarPerfil(valor, datos);
+            alumno = {
+                dni: valor,
+                apellido: datos.apellido,
+                nombre: datos.nombre,
+                curso: datos.curso
+            };
             overlay.hidden = true;
             error.textContent = '';
             actualizarBarra();
+            if (typeof después === 'function') después();
         });
 
         var cambiar = $('#cambiar-datos');
         if (cambiar) {
             cambiar.addEventListener('click', function () {
-                try { localStorage.removeItem(CLAVE_DNI); } catch (e) { /* nada */ }
+                alumno = { dni: '', apellido: '', nombre: '', curso: '' };
                 location.reload();
             });
         }
@@ -289,7 +282,7 @@
 
             boton.addEventListener('click', function () {
                 var codigo = area.value.trim();
-                var perfil = leerPerfil(dni());
+                var perfil = alumno;
                 if (!dni() || !perfil.apellido || !perfil.nombre || !perfil.curso) {
                     var overlay = $('#acceso-dni');
                     if (overlay) overlay.hidden = false;
@@ -347,8 +340,8 @@
     }
 
     function iniciar() {
-        initAcceso();
-        initEntregas();
+        borrarIdentidadGuardada();
+        initAcceso(function () { initEntregas(); });
     }
 
     if (document.readyState === 'loading') {

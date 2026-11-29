@@ -299,71 +299,59 @@
         };
     }
 
-    /* ---------- Datos del alumno (compartidos con las guías) ---------- */
-    var CLAVE_DNI = 'py_alumno_dni';
-    var CLAVE_PERFIL = 'py_alumno_perfil_';
-
-    function dniGuardado() {
-        try { return localStorage.getItem(CLAVE_DNI) || ''; } catch (e) { return ''; }
-    }
-
-    function leerPerfil(dni) {
+    /* ---------- Datos del alumno (se piden en cada apertura) ---------- */
+    function borrarIdentidadGuardada() {
         try {
-            var raw = localStorage.getItem(CLAVE_PERFIL + dni);
-            return raw ? JSON.parse(raw) : {};
-        } catch (e) { return {}; }
-    }
-
-    function guardarPerfil(dni, datos) {
-        try {
-            localStorage.setItem(CLAVE_PERFIL + dni, JSON.stringify({
-                apellido: datos.apellido,
-                nombre: datos.nombre,
-                curso: datos.curso
-            }));
+            localStorage.removeItem('py_alumno_dni');
+            var i = 0;
+            while (i < localStorage.length) {
+                var clave = localStorage.key(i);
+                if (clave && clave.indexOf('py_alumno_perfil_') === 0) {
+                    localStorage.removeItem(clave);
+                } else {
+                    i++;
+                }
+            }
         } catch (e) { /* sin storage */ }
     }
 
-    function rellenarPerfil() {
-        var dni = dniGuardado();
-        if (!dni) return;
-        var perfil = leerPerfil(dni);
-        [['#alumno-apellido', perfil.apellido],
-         ['#alumno-nombre', perfil.nombre],
-         ['#alumno-curso', perfil.curso]].forEach(function (par) {
-            var el = $(par[0]);
-            if (el && !el.value.trim() && par[1]) el.value = par[1];
-        });
+    function dniAlumno() {
+        var el = $('#alumno-dni');
+        if (!el) return '';
+        return el.value.replace(/[\s.\-]/g, '');
     }
 
     function datosAlumno() {
-        var dni = dniGuardado();
-        var a = {
+        return {
             apellido: $('#alumno-apellido').value.trim(),
             nombre: $('#alumno-nombre').value.trim(),
             curso: $('#alumno-curso').value.trim(),
             materia: ($('#alumno-materia').value.trim() || EXAMEN.materia),
-            dni: dni
+            dni: dniAlumno()
         };
-        if (dni && a.apellido && a.nombre && a.curso) guardarPerfil(dni, a);
-        return a;
     }
 
     function validarAlumno() {
-        var campos = ['#alumno-apellido', '#alumno-nombre', '#alumno-curso'];
+        var campos = ['#alumno-dni', '#alumno-apellido', '#alumno-nombre', '#alumno-curso'];
         var faltan = false;
         campos.forEach(function (sel) {
             var el = $(sel);
-            el.classList.remove('invalido');
-            if (!el.value.trim()) {
-                el.classList.add('invalido');
+            if (el) el.classList.remove('invalido');
+            if (!el || !el.value.trim()) {
+                if (el) el.classList.add('invalido');
                 faltan = true;
             }
         });
+        var dni = dniAlumno();
+        if (dni && !/^\d{7,9}$/.test(dni)) {
+            var campoDni = $('#alumno-dni');
+            if (campoDni) campoDni.classList.add('invalido');
+            faltan = true;
+        }
         if (faltan) {
             var aviso = $('#aviso-envio');
             aviso.className = 'aviso-envio error visible';
-            aviso.innerHTML = '⚠️ Completá <b>apellido</b>, <b>nombre</b> y <b>curso</b> antes de enviar.';
+            aviso.innerHTML = '⚠️ Completá <b>DNI</b>, <b>apellido</b>, <b>nombre</b> y <b>curso</b> antes de enviar (DNI de 7 a 9 números).';
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return false;
         }
@@ -729,7 +717,7 @@
     /* ---------- Comprobante ---------- */
     function textoComprobante() {
         if (!ultimoResultado) return '';
-        var a = datosAlumno();
+        var a = ultimoPayload || datosAlumno();
         return 'EVALUACIÓN: ' + EXAMEN.titulo + ' (' + EXAMEN.id + ')\n' +
             'Apellido: ' + a.apellido + '\n' +
             'Nombre: ' + a.nombre + '\n' +
@@ -773,7 +761,7 @@
 
     function descargar() {
         if (!ultimoPayload) return;
-        var a = datosAlumno();
+        var a = ultimoPayload || datosAlumno();
         var nombreArchivo = 'evaluacion-' + EXAMEN.id + '-' +
             (a.apellido + '-' + a.nombre).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
                 .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() +
@@ -794,8 +782,11 @@
         $('#acceso').hidden = true;
         $('#app').hidden = false;
         $('#alumno-materia').value = EXAMEN.materia;
-        rellenarPerfil();
-        var primero = $('#alumno-apellido');
+        ['#alumno-dni', '#alumno-apellido', '#alumno-nombre', '#alumno-curso'].forEach(function (sel) {
+            var el = $(sel);
+            if (el) el.value = '';
+        });
+        var primero = $('#alumno-dni');
         if (primero) primero.focus();
     }
 
@@ -824,6 +815,7 @@
 
     /* ---------- Arranque ---------- */
     function iniciar() {
+        borrarIdentidadGuardada();
         iniciarAcceso();
 
         $('#btn-corregir').addEventListener('click', corregir);
