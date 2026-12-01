@@ -28,6 +28,7 @@ múltiple, 4 de salida y 2 de código), pero los dos ejercicios de código son
 | `tercera2-evaluacion.html` | **Tercera evaluación · Parte 2** (tema 19). |
 | `evaluacion.html` | **Evaluación Final** de la Parte 1 (11 consignas). |
 | `recuperatorio.html` | **Recuperatorio de Evaluación Final** (11 consignas, mismos temas). |
+| `repaso-antiguos.html` | **Repaso para alumnos antiguos**: temas, ejercitación sencilla y evaluación con clave en una sola página (20 consignas, 10 puntos). |
 | `evaluacion-parte2.html` | Evaluación original de la **Parte 2** (12 consignas). Sin cambios. |
 | `evaluacion-pseint.html` | Evaluación de PSeInt (copia local; se publica en el repo `pseint`). |
 | `styles.css` | Estilos de las evaluaciones. |
@@ -41,6 +42,7 @@ múltiple, 4 de salida y 2 de código), pero los dos ejercicios de código son
 | `config-segunda2.js` | Examen y requisitos de código de la Segunda evaluación · Parte 2. |
 | `config-tercera2.js` | Examen y requisitos de código de la Tercera evaluación · Parte 2. |
 | `config-recuperatorio1.js` | Examen y requisitos del Recuperatorio de Evaluación Final. |
+| `config-repaso-antiguos.js` | Examen del repaso para alumnos antiguos (0,5 por opción múltiple, sin Parte C). |
 | `config-parte2.js` | Examen y requisitos de código de la Parte 2. Sin cambios. |
 | `CLAVES.md` | Claves de acceso vigentes de cada evaluación. |
 | `respaldos/` | Copia de todas las evaluaciones y sus configuraciones. |

@@ -14,6 +14,7 @@ copias entregadas en el repo `inform`) está al principio de `inform/README.md`.
 | 6 | Tercera evaluación · Parte 2 (tema 19) | `tercera2-evaluacion.html` | `config-tercera2.js` | `aH2jb8adig` | `python-2-tercera` |
 | 7 | Evaluación Final (Parte 1) | `evaluacion.html` | `config.js` | `665R62mEXE` | `python-1` |
 | 8 | Recuperatorio de Evaluación Final | `recuperatorio.html` | `config-recuperatorio1.js` | `cQmEMIGqZr` | `python-1-recu` |
+| 9 | Repaso para alumnos antiguos (temas + ejercitación + evaluación) | `repaso-antiguos.html` | `config-repaso-antiguos.js` | `R3P4S2026A` | `repaso-antiguos` |
 
 ## Evaluaciones de otras materias
 
@@ -32,6 +33,11 @@ Todas mantienen **11 consignas y 10 puntos**:
 | B | 4 predicciones de salida (0,5 cada una) | 2 |
 | C | 2 ejercicios de código cortos y sencillos (1,5 cada uno) | 3 |
 
+**Excepción:** `repaso-antiguos.html` tiene **20 consignas y 10 puntos**: 12 de opción
+múltiple y Verdadero/Falso (0,5 cada una = 6) y 8 salidas (0,5 cada una = 4), sin
+ejercicios de código. En esa misma página están los temas y una ejercitación previa
+que se corrige localmente, sin clave y sin enviar nada.
+
 Los dos programas de la Parte C son de 2 a 6 líneas y se corrigen por estructura,
 no por ejecución. La evaluación original de la Parte 2 quedó intacta.
 
@@ -45,6 +51,7 @@ no por ejecución. La evaluación original de la Parte 2 quedó intacta.
 - **Tercera evaluación · Parte 2:** `config-tercera2.js` → `window.CONFIG.CLAVE_ACCESO`.
 - **Evaluación Final:** `config.js` → `window.CONFIG.CLAVE_ACCESO`.
 - **Recuperatorio de Evaluación Final:** `config-recuperatorio1.js` → `window.CONFIG.CLAVE_ACCESO`.
+- **Repaso para alumnos antiguos:** `config-repaso-antiguos.js` → `window.CONFIG.CLAVE_ACCESO`.
 - **Evaluación Parte 2:** `config-parte2.js` → `window.CONFIG.CLAVE_ACCESO`.
 
 ## Importante
