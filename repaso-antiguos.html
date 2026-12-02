@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repaso para alumnos antiguos · Conceptos generales y PSeInt</title>
+    <title>Repaso para alumnos antiguos · Algoritmos, PSeInt y repetición</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,6 +34,13 @@
             font-size: .93rem;
         }
         .tabla-resumen th { background: #f1f5f9; }
+        .ejemplo-cotidiano {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 10px 0;
+        }
     </style>
 </head>
 <body>
@@ -42,14 +49,14 @@
 <header class="hero">
     <div class="contenedor">
         <span class="badge">Repaso · alumnos con más de 6 años</span>
-        <h1>Conceptos generales y PSeInt</h1>
+        <h1>Algoritmos, programas y PSeInt</h1>
         <p class="subtitulo">
-            En esta misma página podés leer los temas, probar una ejercitación sencilla
-            y después rendir la evaluación con clave. Podés volver a empezar las veces que quieras.
+            En esta misma página podés leer los temas, probar ejercicios sencillos
+            y después rendir una evaluación fácil con clave. Podés volver a empezar las veces que quieras.
         </p>
         <div class="nav-rapida">
             <a href="#temas" class="btn-enlace">1 · Temas</a>
-            <a href="#ejercitacion" class="btn-enlace">2 · Ejercitación</a>
+            <a href="#ejercitacion" class="btn-enlace">2 · Ejercicios</a>
             <a href="#evaluacion" class="btn-enlace" id="nav-evaluacion">3 · Evaluación</a>
         </div>
     </div>
@@ -63,69 +70,113 @@
             <span class="numero-paso">1</span>
             <div>
                 <h2>Los temas</h2>
-                <p>Una lectura breve de los conceptos que necesitás para la evaluación.</p>
+                <p>Una lectura corta y con ejemplos de todo lo que necesitás para la evaluación.</p>
             </div>
         </div>
 
         <div class="tarjeta">
-            <h3>Qué es un algoritmo</h3>
+            <h3>¿Qué es un algoritmo?</h3>
             <p>
-                Un <strong>algoritmo</strong> es una secuencia <strong>finita, ordenada y precisa</strong> de pasos
-                que permite resolver un problema o realizar una tarea. Un <strong>programa</strong> es ese mismo
-                algoritmo escrito en un lenguaje que la computadora entiende.
+                Un <strong>algoritmo</strong> es una lista de pasos <strong>ordenados</strong>, <strong>precisos</strong>
+                y <strong>finitos</strong> que sirve para resolver un problema o hacer una tarea.
+                “Finito” significa que en algún momento termina: no puede quedar repitiendo para siempre.
+            </p>
+            <div class="ejemplo-cotidiano">
+                <strong>Ejemplo de la vida diaria:</strong> hacer un té.<br>
+                1) Poner agua a calentar. 2) Colocar la bolsita en la taza. 3) Verter el agua.
+                4) Esperar 3 minutos. 5) Retirar la bolsita. Fin.
+            </div>
+            <p>El mismo algoritmo escrito como pasos de un cálculo:</p>
+            <pre><code>Inicio
+    Leer a
+    Leer b
+    resultado &lt;- a + b
+    Escribir resultado
+Fin</code></pre>
+            <p class="nota">
+                Un algoritmo todavía no es un programa: es la <strong>idea</strong>, la receta de pasos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>¿Qué es un programa?</h3>
+            <p>
+                Un <strong>programa</strong> es un algoritmo escrito en un <strong>lenguaje que la computadora
+                puede ejecutar</strong>. Todo programa tiene tres partes:
+            </p>
+            <ul>
+                <li><strong>Entrada:</strong> los datos que recibe (por ejemplo, lo que escribe el usuario).</li>
+                <li><strong>Proceso:</strong> las operaciones que hace con esos datos.</li>
+                <li><strong>Salida:</strong> el resultado que muestra.</li>
+            </ul>
+            <pre><code>Proceso sumar
+    Definir a, b, resultado Como Entero
+    Leer a
+    Leer b
+    resultado &lt;- a + b
+    Escribir "El resultado es ", resultado
+FinProceso</code></pre>
+            <p>
+                Si el usuario ingresa <code>4</code> y <code>6</code>, el programa muestra:
+                <strong>El resultado es 10</strong>.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>¿Qué es PSeInt?</h3>
+            <p>
+                <strong>PSeInt</strong> es un programa gratuito que sirve para escribir y ejecutar
+                <strong>pseudocódigo en español</strong>. Es decir: escribís las instrucciones con palabras
+                como <code>Leer</code>, <code>Escribir</code>, <code>Si</code> o <code>Mientras</code>,
+                y PSeInt las ejecuta y te muestra los resultados.
             </p>
             <p>
-                Todo algoritmo parte de unas <strong>entradas</strong> (datos), hace un procesamiento y produce
-                unas <strong>salidas</strong> (resultados). Los pasos deben estar bien definidos: no puede haber
-                ambigüedades ni bucles que nunca terminen.
+                Se usa para <strong>aprender lógica de programación</strong> antes de pasar a un lenguaje
+                como Python, Java o C. Tiene dos zonas: el <strong>editor</strong> (donde escribís) y la
+                <strong>consola</strong> (donde ves la salida). También marca los errores.
+            </p>
+            <pre><code>Proceso saludo
+    Escribir "Hola, mundo"
+FinProceso</code></pre>
+            <p>
+                Al ejecutarlo, la consola muestra: <strong>Hola, mundo</strong>.
+                Todo programa en PSeInt empieza con <code>Proceso</code> y termina con <code>FinProceso</code>.
             </p>
         </div>
 
         <div class="tarjeta">
             <h3>Variables y tipos de datos</h3>
             <p>
-                Una <strong>variable</strong> es un espacio con un nombre, un tipo y un valor que puede ir
-                cambiando durante la ejecución. En PSeInt se declara con <code>Definir</code> y se le asigna
-                con el símbolo <code>&lt;-</code> (no con <code>=</code>).
+                Una <strong>variable</strong> es una caja con un nombre donde guardás un valor.
+                Ese valor puede cambiar durante el programa. En PSeInt se declara con
+                <code>Definir</code> y se le asigna un valor con <code>&lt;-</code>.
             </p>
-            <pre><code>Proceso ejemplo
-    Definir edad Como Entero
-    Definir nombre Como Cadena
-    Definir nota Como Real
-    Definir aprobado Como Logico
-    edad &lt;- 16
-    nombre &lt;- "Ana"
-FinProceso</code></pre>
-            <p>
-                Tipos principales: <code>Entero</code> (números sin decimales), <code>Real</code> (con decimales),
-                <code>Caracter</code> (un solo carácter), <code>Cadena</code> (texto) y <code>Logico</code>
-                (Verdadero / Falso).
-            </p>
+            <pre><code>Definir edad Como Entero
+Definir precio Como Real
+Definir nombre Como Cadena
+Definir aprobado Como Logico
+
+edad &lt;- 16
+precio &lt;- 150.5
+nombre &lt;- "Ana"
+aprobado &lt;- Verdadero</code></pre>
+            <table class="tabla-resumen">
+                <thead><tr><th>Tipo</th><th>Qué guarda</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                    <tr><td><code>Entero</code></td><td>Números sin decimales</td><td><code>25</code></td></tr>
+                    <tr><td><code>Real</code></td><td>Números con decimales</td><td><code>3.5</code></td></tr>
+                    <tr><td><code>Cadena</code></td><td>Texto</td><td><code>"Hola"</code></td></tr>
+                    <tr><td><code>Caracter</code></td><td>Un solo carácter</td><td><code>"A"</code></td></tr>
+                    <tr><td><code>Logico</code></td><td>Verdadero o Falso</td><td><code>Verdadero</code></td></tr>
+                </tbody>
+            </table>
         </div>
 
         <div class="tarjeta">
-            <h3>Operadores y expresiones</h3>
+            <h3>Entrada y salida: Leer y Escribir</h3>
             <p>
-                Los operadores aritméticos son <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>
-                y <code>mod</code> (resto de una división). Los de comparación son
-                <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>
-                y <code>&lt;=</code>. Los lógicos son <code>Y</code>, <code>O</code> y <code>NO</code>.
-            </p>
-            <pre><code>total  &lt;- 2 + 3 * 2          // da 8 (primero se multiplica)
-resto  &lt;- 7 mod 3             // da 1
-mayor  &lt;- (5 &gt; 3) Y (2 &lt; 4)   // da Verdadero</code></pre>
-            <p>
-                La precedencia es: paréntesis → multiplicación y división y <code>mod</code> → suma y resta →
-                comparaciones → <code>NO</code> → <code>Y</code> → <code>O</code>.
-            </p>
-        </div>
-
-        <div class="tarjeta">
-            <h3>Entrada y salida</h3>
-            <p>
-                <code>Leer</code> toma un valor desde el teclado y lo guarda en una variable.
-                <code>Escribir</code> muestra datos en pantalla y agrega un salto de línea al final.
-                Si querés concatenar texto y variables, separá las partes con comas.
+                <code>Leer</code> <strong>toma un dato del teclado</strong> y lo guarda en una variable.
+                <code>Escribir</code> <strong>muestra un dato en pantalla</strong>.
             </p>
             <pre><code>Proceso saludo
     Definir nombre Como Cadena
@@ -133,169 +184,218 @@ mayor  &lt;- (5 &gt; 3) Y (2 &lt; 4)   // da Verdadero</code></pre>
     Leer nombre
     Escribir "Hola ", nombre
 FinProceso</code></pre>
+            <p>Si el usuario escribe <code>Ana</code>, la salida es: <strong>Hola Ana</strong>.</p>
         </div>
 
         <div class="tarjeta">
-            <h3>Condicionales</h3>
+            <h3>Condicional: Si ... Entonces</h3>
             <p>
-                La estructura <code>Si ... Entonces ... Sino ... FinSi</code> elige una de dos ramas según
-                una condición. <code>Segun ... Hacer ... FinSegun</code> es útil cuando hay varios casos
-                excluyentes para una misma expresión.
+                El <code>Si</code> permite <strong>elegir entre dos caminos</strong> según una condición.
+                Si la condición se cumple, se ejecuta la primera parte; si no, la parte del <code>Sino</code>.
             </p>
             <pre><code>Si nota &gt;= 6 Entonces
     Escribir "Aprobado"
 Sino
     Escribir "No aprobado"
-FinSi
-
-Segun opcion Hacer
-    1: Escribir "Uno"
-    2: Escribir "Dos"
-    De Otro Modo: Escribir "Otro"
-FinSegun</code></pre>
+FinSi</code></pre>
+            <p>
+                Con <code>nota = 7</code> muestra <strong>Aprobado</strong>; con <code>nota = 4</code>
+                muestra <strong>No aprobado</strong>.
+            </p>
         </div>
 
         <div class="tarjeta">
-            <h3>Bucles (repetición)</h3>
+            <h3>¿Qué son las estructuras repetitivas?</h3>
             <p>
-                <code>Mientras ... FinMientras</code> repite mientras la condición sea verdadera: la chequea
-                <strong>antes</strong> de entrar, así que puede no ejecutarse nunca.
-                <code>Para ... FinPara</code> se usa cuando sabemos cuántas vueltas queremos.
-                <code>Repetir ... Hasta Que</code> chequea la condición <strong>después</strong>: el bloque
-                se ejecuta al menos una vez.
+                Las <strong>estructuras repetitivas</strong> (también llamadas <strong>bucles</strong>)
+                sirven para <strong>repetir un bloque de instrucciones varias veces</strong> sin tener que
+                escribirlo de nuevo. En PSeInt hay tres:
+            </p>
+            <table class="tabla-resumen">
+                <thead><tr><th>Estructura</th><th>Cuándo se usa</th><th>Revisa la condición</th></tr></thead>
+                <tbody>
+                    <tr><td><code>Mientras</code></td><td>Cuando no sé cuántas vueltas hará.</td><td>Antes de entrar.</td></tr>
+                    <tr><td><code>Para</code></td><td>Cuando sé cuántas veces quiero repetir.</td><td>Cuenta las vueltas.</td></tr>
+                    <tr><td><code>Repetir</code></td><td>Cuando quiero que se ejecute al menos una vez.</td><td>Después de ejecutar.</td></tr>
+                </tbody>
+            </table>
+            <p>Ejemplo de la vida diaria: “mientras quede ropa sucia, lavar una prenda”.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>La estructura Mientras</h3>
+            <p>
+                <code>Mientras ... Hacer ... FinMientras</code> repite el bloque <strong>mientras la condición
+                sea verdadera</strong>. La condición se revisa <strong>antes</strong> de cada vuelta, así que
+                el bloque <strong>puede no ejecutarse nunca</strong> si al principio ya es falsa.
             </p>
             <pre><code>i &lt;- 1
 Mientras i &lt;= 3 Hacer
     Escribir i
     i &lt;- i + 1
-FinMientras
-
-Para i &lt;- 1 Hasta 5 Con Paso 1 Hacer
-    Escribir i
-FinPara
-
-Repetir
-    Escribir "Hola"
-Hasta Que i &gt;= 3</code></pre>
-        </div>
-
-        <div class="tarjeta">
-            <h3>Arreglos y subprocesos</h3>
+FinMientras</code></pre>
             <p>
-                Un arreglo (o vector) guarda varios valores del mismo tipo bajo un mismo nombre. Se crea con
-                <code>Dimension</code> y en PSeInt sus posiciones empiezan en <strong>1</strong>.
-                Un <code>SubProceso</code> es un bloque con nombre que podés llamar desde distintos lugares.
+                Muestra <strong>1</strong>, <strong>2</strong> y <strong>3</strong>. Cuando <code>i</code>
+                llega a 4, la condición <code>i &lt;= 3</code> es falsa y el bucle termina.
             </p>
-            <pre><code>Proceso ejemplo
-    Definir v Como Entero
-    Dimension v[3]
-    v[1] &lt;- 10
-    v[2] &lt;- 20
-    v[3] &lt;- 30
-    Escribir v[2]        // muestra 20
-FinProceso
-
-SubProceso mostrar(n)
-    Escribir n
-FinSubProceso</code></pre>
+            <p class="nota">
+                <strong>Ojo:</strong> si te olvidás de cambiar la variable (<code>i &lt;- i + 1</code>),
+                la condición nunca se hace falsa y el programa queda en un <strong>bucle infinito</strong>.
+            </p>
         </div>
 
         <div class="tarjeta">
-            <h3>Un programa completo</h3>
-            <pre><code>Proceso repaso
-    Definir i, suma Como Entero
-    suma &lt;- 0
-    Para i &lt;- 1 Hasta 4 Hacer
-        suma &lt;- suma + i
-    FinPara
-    Escribir "Total: ", suma     // muestra Total: 10
-FinProceso</code></pre>
+            <h3>La estructura Para</h3>
+            <p>
+                <code>Para ... Hasta ... Con Paso ... Hacer ... FinPara</code> repite el bloque
+                <strong>una cantidad conocida de veces</strong>. La variable del <code>Para</code> va cambiando
+                sola en cada vuelta.
+            </p>
+            <pre><code>Para i &lt;- 1 Hasta 3 Hacer
+    Escribir i
+FinPara</code></pre>
+            <p>Muestra <strong>1</strong>, <strong>2</strong> y <strong>3</strong>.</p>
+            <pre><code>Para i &lt;- 2 Hasta 6 Con Paso 2 Hacer
+    Escribir i
+FinPara</code></pre>
+            <p>
+                Muestra <strong>2</strong>, <strong>4</strong> y <strong>6</strong>: empieza en 2 y suma
+                <code>2</code> en cada vuelta (el <em>paso</em>).
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>La estructura Repetir ... Hasta Que</h3>
+            <p>
+                <code>Repetir ... Hasta Que</code> ejecuta el bloque y <strong>después</strong> revisa la
+                condición. Por eso el bloque se ejecuta <strong>al menos una vez</strong>. Repite
+                <strong>hasta que</strong> la condición sea verdadera.
+            </p>
+            <pre><code>Repetir
+    Escribir "Hola"
+    i &lt;- i + 1
+Hasta Que i &gt;= 3</code></pre>
+            <p>Muestra <strong>Hola</strong> tres veces.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Resumen de palabras de PSeInt</h3>
             <table class="tabla-resumen">
                 <thead><tr><th>Palabra clave</th><th>Para qué sirve</th></tr></thead>
                 <tbody>
                     <tr><td><code>Proceso / FinProceso</code></td><td>Abre y cierra el programa.</td></tr>
                     <tr><td><code>Definir</code></td><td>Declara variables y su tipo.</td></tr>
-                    <tr><td><code>Leer</code></td><td>Carga un dato desde el teclado.</td></tr>
-                    <tr><td><code>Escribir</code></td><td>Muestra un resultado.</td></tr>
-                    <tr><td><code>Si / Entonces / Sino / FinSi</code></td><td>Selección de dos ramas.</td></tr>
-                    <tr><td><code>Segun / Hacer / FinSegun</code></td><td>Selección de varios casos.</td></tr>
-                    <tr><td><code>Mientras / FinMientras</code></td><td>Repetición con condición inicial.</td></tr>
-                    <tr><td><code>Para / Hasta / Con Paso / FinPara</code></td><td>Repetición contada.</td></tr>
-                    <tr><td><code>Repetir / Hasta Que</code></td><td>Repetición con condición final.</td></tr>
-                    <tr><td><code>Dimension</code></td><td>Crea un arreglo.</td></tr>
-                    <tr><td><code>SubProceso / Funcion</code></td><td>Bloques reutilizables.</td></tr>
+                    <tr><td><code>&lt;-</code></td><td>Asigna un valor a una variable.</td></tr>
+                    <tr><td><code>Leer</code></td><td>Toma un dato del teclado.</td></tr>
+                    <tr><td><code>Escribir</code></td><td>Muestra un resultado en pantalla.</td></tr>
+                    <tr><td><code>Si / Entonces / Sino / FinSi</code></td><td>Elige entre dos caminos.</td></tr>
+                    <tr><td><code>Mientras / FinMientras</code></td><td>Repite mientras se cumple una condición.</td></tr>
+                    <tr><td><code>Para / Hasta / Con Paso / FinPara</code></td><td>Repite una cantidad conocida de veces.</td></tr>
+                    <tr><td><code>Repetir / Hasta Que</code></td><td>Repite y revisa la condición al final.</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
 
-    <!-- ================= 2) EJERCITACIÓN ================= -->
+    <!-- ================= 2) EJERCICIOS ================= -->
     <section class="bloque" id="ejercitacion">
         <div class="encabezado-seccion">
             <span class="numero-paso">2</span>
             <div>
-                <h2>Ejercitación sencilla</h2>
-                <p>Cinco preguntas de calentamiento. Se corrigen acá mismo, sin clave y sin enviar nada.</p>
+                <h2>Ejercicios sencillos</h2>
+                <p>Ocho preguntas fáciles de práctica. Se corrigen acá mismo, sin clave y sin enviar nada.</p>
             </div>
         </div>
 
         <div class="tarjeta">
-            <article class="practica-item" data-correcta="b" data-pista="Leer carga el valor ingresado en una variable; Escribir solo muestra datos.">
-                <p class="enunciado">1. ¿Qué instrucción carga un valor desde el teclado en PSeInt?</p>
+            <article class="practica-item" data-correcta="b" data-pista="Un algoritmo son los pasos ordenados para resolver un problema.">
+                <p class="enunciado">1. ¿Qué es un algoritmo?</p>
                 <div class="opciones">
-                    <label data-op="a"><input type="radio" name="p1" value="a"> <code>Escribir</code></label>
-                    <label data-op="b"><input type="radio" name="p1" value="b"> <code>Leer</code></label>
-                    <label data-op="c"><input type="radio" name="p1" value="c"> <code>Definir</code></label>
-                    <label data-op="d"><input type="radio" name="p1" value="d"> <code>Si</code></label>
+                    <label data-op="a"><input type="radio" name="p1" value="a"> Un lenguaje de programación.</label>
+                    <label data-op="b"><input type="radio" name="p1" value="b"> Una lista ordenada de pasos para resolver un problema.</label>
+                    <label data-op="c"><input type="radio" name="p1" value="c"> Un programa instalado en la computadora.</label>
+                    <label data-op="d"><input type="radio" name="p1" value="d"> Una variable que guarda números.</label>
                 </div>
                 <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
                 <div class="practica-feedback"></div>
             </article>
 
-            <article class="practica-item" data-correcta="b" data-pista="Primero se multiplica: 3 * 2 = 6, y después se suma 2: da 8.">
-                <p class="enunciado">2. ¿Cuánto da la expresión <code>2 + 3 * 2</code>?</p>
+            <article class="practica-item" data-correcta="b" data-pista="Un programa es el algoritmo escrito en un lenguaje que la computadora entiende.">
+                <p class="enunciado">2. ¿Qué es un programa?</p>
                 <div class="opciones">
-                    <label data-op="a"><input type="radio" name="p2" value="a"> 10</label>
-                    <label data-op="b"><input type="radio" name="p2" value="b"> 8</label>
-                    <label data-op="c"><input type="radio" name="p2" value="c"> 7</label>
-                    <label data-op="d"><input type="radio" name="p2" value="d"> 12</label>
+                    <label data-op="a"><input type="radio" name="p2" value="a"> Una computadora nueva.</label>
+                    <label data-op="b"><input type="radio" name="p2" value="b"> Un algoritmo escrito en un lenguaje que la computadora puede ejecutar.</label>
+                    <label data-op="c"><input type="radio" name="p2" value="c"> Un tipo de variable.</label>
+                    <label data-op="d"><input type="radio" name="p2" value="d"> Una estructura repetitiva.</label>
                 </div>
                 <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
                 <div class="practica-feedback"></div>
             </article>
 
-            <article class="practica-item" data-correcta="b" data-pista="Entero guarda números sin decimales. Para 3.5 necesitás declarar Real.">
-                <p class="enunciado">3. Verdadero o falso: una variable <code>Entero</code> puede guardar <code>3.5</code>.</p>
+            <article class="practica-item" data-correcta="c" data-pista="PSeInt sirve para escribir y ejecutar pseudocódigo en español.">
+                <p class="enunciado">3. ¿Para qué sirve PSeInt?</p>
                 <div class="opciones">
-                    <label data-op="a"><input type="radio" name="p3" value="a"> Verdadero</label>
-                    <label data-op="b"><input type="radio" name="p3" value="b"> Falso</label>
+                    <label data-op="a"><input type="radio" name="p3" value="a"> Para navegar por internet.</label>
+                    <label data-op="b"><input type="radio" name="p3" value="b"> Para editar fotos.</label>
+                    <label data-op="c"><input type="radio" name="p3" value="c"> Para escribir y ejecutar pseudocódigo en español.</label>
+                    <label data-op="d"><input type="radio" name="p3" value="d"> Para instalar juegos.</label>
                 </div>
                 <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
                 <div class="practica-feedback"></div>
             </article>
 
-            <article class="practica-item" data-salida="1 2 3" data-pista="El bucle escribe 1, 2 y 3, y después i vale 4 y se detiene.">
-                <p class="enunciado">4. ¿Qué muestra este programa?</p>
-                <pre><code>i &lt;- 1
-Mientras i &lt;= 3 Hacer
-    Escribir i
-    i &lt;- i + 1
-FinMientras</code></pre>
+            <article class="practica-item" data-correcta="a" data-pista="Escribir muestra datos en pantalla; Leer los toma del teclado.">
+                <p class="enunciado">4. ¿Qué instrucción muestra un mensaje en pantalla?</p>
+                <div class="opciones">
+                    <label data-op="a"><input type="radio" name="p4" value="a"> <code>Escribir</code></label>
+                    <label data-op="b"><input type="radio" name="p4" value="b"> <code>Leer</code></label>
+                    <label data-op="c"><input type="radio" name="p4" value="c"> <code>Definir</code></label>
+                    <label data-op="d"><input type="radio" name="p4" value="d"> <code>Mientras</code></label>
+                </div>
+                <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
+                <div class="practica-feedback"></div>
+            </article>
+
+            <article class="practica-item" data-correcta="a" data-pista="Primero se multiplica: 3 * 2 = 6, y después se suma 2: da 8.">
+                <p class="enunciado">5. ¿Cuánto da la expresión <code>2 + 3 * 2</code>?</p>
+                <div class="opciones">
+                    <label data-op="a"><input type="radio" name="p5" value="a"> 8</label>
+                    <label data-op="b"><input type="radio" name="p5" value="b"> 10</label>
+                    <label data-op="c"><input type="radio" name="p5" value="c"> 7</label>
+                    <label data-op="d"><input type="radio" name="p5" value="d"> 12</label>
+                </div>
+                <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
+                <div class="practica-feedback"></div>
+            </article>
+
+            <article class="practica-item" data-correcta="a" data-pista="Para se usa cuando sabemos cuántas veces queremos repetir.">
+                <p class="enunciado">6. Verdadero o falso: <code>Para</code> se usa cuando sabemos cuántas veces queremos repetir.</p>
+                <div class="opciones">
+                    <label data-op="a"><input type="radio" name="p6" value="a"> Verdadero</label>
+                    <label data-op="b"><input type="radio" name="p6" value="b"> Falso</label>
+                </div>
+                <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
+                <div class="practica-feedback"></div>
+            </article>
+
+            <article class="practica-item" data-salida="Hola" data-pista="Escribir muestra exactamente el texto que está entre comillas.">
+                <p class="enunciado">7. ¿Qué muestra este programa?</p>
+                <pre><code>Escribir "Hola"</code></pre>
                 <label class="campo-salida">Salida:
-                    <input type="text" id="p4" autocomplete="off" placeholder="Ej.: 1 2 3">
+                    <input type="text" id="p7" autocomplete="off" placeholder="Escribí la salida">
                 </label>
                 <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
                 <div class="practica-feedback"></div>
             </article>
 
-            <article class="practica-item" data-correcta="b" data-pista="En PSeInt los arreglos se indexan desde 1: v[1] es el primer elemento.">
-                <p class="enunciado">5. ¿Desde qué posición se accede al primer elemento de un arreglo en PSeInt?</p>
-                <div class="opciones">
-                    <label data-op="a"><input type="radio" name="p5" value="a"> 0</label>
-                    <label data-op="b"><input type="radio" name="p5" value="b"> 1</label>
-                    <label data-op="c"><input type="radio" name="p5" value="c"> -1</label>
-                    <label data-op="d"><input type="radio" name="p5" value="d"> Depende del tipo</label>
-                </div>
+            <article class="practica-item" data-salida="1 2 3" data-pista="El bucle escribe 1, 2 y 3, y después se detiene.">
+                <p class="enunciado">8. ¿Qué muestra este programa?</p>
+                <pre><code>Para i &lt;- 1 Hasta 3 Hacer
+    Escribir i
+FinPara</code></pre>
+                <label class="campo-salida">Salida:
+                    <input type="text" id="p8" autocomplete="off" placeholder="Separá los valores con espacios">
+                </label>
                 <button type="button" class="btn btn-secundario btn-chico btn-practica">Comprobar</button>
                 <div class="practica-feedback"></div>
             </article>
@@ -314,7 +414,7 @@ FinMientras</code></pre>
             <span class="numero-paso">3</span>
             <div>
                 <h2>Evaluación con clave</h2>
-                <p>20 consignas · 10 puntos · 12 de opción múltiple (incluye Verdadero/Falso) y 8 salidas.</p>
+                <p>20 consignas fáciles · 10 puntos · 12 de opción múltiple (incluye Verdadero/Falso) y 8 salidas.</p>
             </div>
         </div>
         <div class="tarjeta">
@@ -324,7 +424,7 @@ FinMientras</code></pre>
                 la nota y la corrección se guardan en el informe del docente.
             </p>
             <p class="nota">
-                Tiempo sugerido: <strong>45 minutos</strong>. Podés rendirla más de una vez; cada envío queda
+                Tiempo sugerido: <strong>40 minutos</strong>. Podés rendirla más de una vez; cada envío queda
                 registrado con apellido, nombre, DNI, día y hora.
             </p>
             <button type="button" class="btn btn-primario" id="btn-ir-evaluacion-2">Ir a la evaluación →</button>
@@ -352,10 +452,10 @@ FinMientras</code></pre>
 <header class="hero">
     <div class="contenedor">
         <span class="badge">Evaluación de repaso</span>
-        <h1>Conceptos generales y PSeInt</h1>
+        <h1>Algoritmos, programas y PSeInt</h1>
         <p class="subtitulo">
-            20 consignas, 10 puntos y corrección automática.Variables, tipos, operadores,
-            condicionales, bucles, arreglos y subprocesos.
+            20 consignas fáciles, 10 puntos y corrección automática.
+            Algoritmo, programa, PSeInt, variables, salidas y estructuras repetitivas.
         </p>
         <div class="nav-rapida">
             <a href="#parte-a" class="btn-enlace">Parte A · Opción múltiple y V/F</a>
@@ -373,9 +473,9 @@ FinMientras</code></pre>
             <ul>
                 <li>Leé cada consigna con atención y respondé <strong>todas</strong> las preguntas.</li>
                 <li>En la <strong>Parte A</strong> marcá una sola opción por pregunta (también en Verdadero/Falso).</li>
-                <li>En la <strong>Parte B</strong> escribí la salida exacta. Si son varias líneas, separalas con espacios.</li>
+                <li>En la <strong>Parte B</strong> escribí la salida exacta. Si son varios valores, separalos con espacios.</li>
+                <li>Las consignas son sencillas: si leíste los temas, las podés resolver.</li>
                 <li>Podés realizar la evaluación <strong>más de una vez</strong>. Cada envío queda registrado.</li>
-                <li>Si otra persona va a usar esta computadora, al terminar presioná <strong>Hacer otra evaluación</strong>.</li>
                 <li>Al corregir, la <strong>nota y la corrección</strong> se guardan automáticamente en el informe del docente.</li>
             </ul>
 
@@ -414,144 +514,146 @@ FinMientras</code></pre>
             <span class="numero-paso">A</span>
             <div>
                 <h2>Opción múltiple y Verdadero/Falso</h2>
-                <p>12 preguntas · 0,5 puntos cada una · marcá una sola respuesta.</p>
+                <p>12 preguntas básicas · 0,5 puntos cada una · marcá una sola respuesta.</p>
             </div>
         </div>
 
-        <article class="pregunta mc" data-correcta="a">
+        <article class="pregunta mc" data-correcta="b">
             <p class="enunciado"><span class="num-preg">1</span>
-                ¿Qué es una variable en programación?</p>
+                ¿Qué es un algoritmo?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a1" value="a"> Un espacio con nombre y tipo que guarda un valor y puede cambiarlo.</label>
-                <label data-op="b"><input type="radio" name="a1" value="b"> Una instrucción que muestra datos en pantalla.</label>
-                <label data-op="c"><input type="radio" name="a1" value="c"> Una estructura que repite instrucciones.</label>
-                <label data-op="d"><input type="radio" name="a1" value="d"> Un archivo donde se guarda el programa.</label>
+                <label data-op="a"><input type="radio" name="a1" value="a"> Un lenguaje de programación.</label>
+                <label data-op="b"><input type="radio" name="a1" value="b"> Una lista ordenada de pasos para resolver un problema.</label>
+                <label data-op="c"><input type="radio" name="a1" value="c"> Un programa instalado en la computadora.</label>
+                <label data-op="d"><input type="radio" name="a1" value="d"> Una variable que guarda números.</label>
             </div>
-            <p class="explicacion">Una variable tiene nombre, tipo y valor; ese valor puede modificarse con una asignación (<code>&lt;-</code> en PSeInt).</p>
-        </article>
-
-        <article class="pregunta mc" data-correcta="c">
-            <p class="enunciado"><span class="num-preg">2</span>
-                ¿Cuál de estas estructuras repite un bloque mientras se cumpla una condición en PSeInt?</p>
-            <div class="opciones">
-                <label data-op="a"><input type="radio" name="a2" value="a"> <code>Si</code></label>
-                <label data-op="b"><input type="radio" name="a2" value="b"> <code>Segun</code></label>
-                <label data-op="c"><input type="radio" name="a2" value="c"> <code>Mientras</code></label>
-                <label data-op="d"><input type="radio" name="a2" value="d"> <code>Definir</code></label>
-            </div>
-            <p class="explicacion"><code>Mientras</code> es de repetición. <code>Si</code> y <code>Segun</code> seleccionan ramas; <code>Definir</code> declara variables.</p>
+            <p class="explicacion">Un algoritmo es una secuencia <strong>finita, ordenada y precisa</strong> de pasos para resolver un problema.</p>
         </article>
 
         <article class="pregunta mc" data-correcta="b">
-            <p class="enunciado"><span class="num-preg">3</span>
-                ¿Qué hace la instrucción <code>Leer</code> en PSeInt?</p>
+            <p class="enunciado"><span class="num-preg">2</span>
+                ¿Qué es un programa?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a3" value="a"> Escribe un texto en pantalla.</label>
-                <label data-op="b"><input type="radio" name="a3" value="b"> Toma un valor ingresado por el usuario y lo guarda en una variable.</label>
-                <label data-op="c"><input type="radio" name="a3" value="c"> Declara una variable.</label>
-                <label data-op="d"><input type="radio" name="a3" value="d"> Termina la ejecución.</label>
+                <label data-op="a"><input type="radio" name="a2" value="a"> Una computadora nueva.</label>
+                <label data-op="b"><input type="radio" name="a2" value="b"> Un algoritmo escrito en un lenguaje que la computadora puede ejecutar.</label>
+                <label data-op="c"><input type="radio" name="a2" value="c"> Un tipo de variable.</label>
+                <label data-op="d"><input type="radio" name="a2" value="d"> Una estructura repetitiva.</label>
             </div>
-            <p class="explicacion"><code>Leer</code> es la entrada de datos; <code>Escribir</code> es la salida y <code>Definir</code> la declaración.</p>
+            <p class="explicacion">El programa es el algoritmo traducido a un lenguaje que la máquina entiende y puede ejecutar.</p>
         </article>
 
         <article class="pregunta mc" data-correcta="c">
+            <p class="enunciado"><span class="num-preg">3</span>
+                ¿Qué es PSeInt?</p>
+            <div class="opciones">
+                <label data-op="a"><input type="radio" name="a3" value="a"> Un lenguaje de programación para páginas web.</label>
+                <label data-op="b"><input type="radio" name="a3" value="b"> Un sistema operativo.</label>
+                <label data-op="c"><input type="radio" name="a3" value="c"> Un programa para escribir y ejecutar pseudocódigo en español.</label>
+                <label data-op="d"><input type="radio" name="a3" value="d"> Una planilla de cálculo.</label>
+            </div>
+            <p class="explicacion">PSeInt ejecuta pseudocódigo en español y sirve para aprender lógica antes de un lenguaje real.</p>
+        </article>
+
+        <article class="pregunta mc" data-correcta="a">
             <p class="enunciado"><span class="num-preg">4</span>
-                ¿Qué tipo de dato conviene para almacenar el nombre de una persona?</p>
+                ¿Con qué símbolo se asigna un valor a una variable en PSeInt?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a4" value="a"> <code>Entero</code></label>
-                <label data-op="b"><input type="radio" name="a4" value="b"> <code>Real</code></label>
-                <label data-op="c"><input type="radio" name="a4" value="c"> <code>Cadena</code></label>
-                <label data-op="d"><input type="radio" name="a4" value="d"> <code>Logico</code></label>
+                <label data-op="a"><input type="radio" name="a4" value="a"> <code>&lt;-</code></label>
+                <label data-op="b"><input type="radio" name="a4" value="b"> <code>==</code></label>
+                <label data-op="c"><input type="radio" name="a4" value="c"> <code>:</code></label>
+                <label data-op="d"><input type="radio" name="a4" value="d"> <code>#</code></label>
             </div>
-            <p class="explicacion">Un nombre es texto: se guarda como <code>Cadena</code>. <code>Entero</code> y <code>Real</code> son numéricos y <code>Logico</code> solo guarda Verdadero/Falso.</p>
+            <p class="explicacion">En PSeInt la asignación se escribe con la flecha: <code>edad &lt;- 16</code>.</p>
         </article>
 
-        <article class="pregunta mc" data-correcta="a">
+        <article class="pregunta mc" data-correcta="b">
             <p class="enunciado"><span class="num-preg">5</span>
-                ¿Cuál es el resultado de <code>7 mod 3</code>?</p>
+                ¿Qué instrucción muestra un mensaje en pantalla?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a5" value="a"> 1</label>
-                <label data-op="b"><input type="radio" name="a5" value="b"> 2</label>
-                <label data-op="c"><input type="radio" name="a5" value="c"> 3</label>
-                <label data-op="d"><input type="radio" name="a5" value="d"> 4</label>
+                <label data-op="a"><input type="radio" name="a5" value="a"> <code>Leer</code></label>
+                <label data-op="b"><input type="radio" name="a5" value="b"> <code>Escribir</code></label>
+                <label data-op="c"><input type="radio" name="a5" value="c"> <code>Definir</code></label>
+                <label data-op="d"><input type="radio" name="a5" value="d"> <code>Mientras</code></label>
             </div>
-            <p class="explicacion"><code>mod</code> devuelve el resto: 7 = 3 × 2 + 1, entonces el resto es 1.</p>
+            <p class="explicacion"><code>Escribir</code> es la salida. <code>Leer</code> es la entrada y <code>Definir</code> declara variables.</p>
         </article>
 
-        <article class="pregunta mc" data-correcta="a">
+        <article class="pregunta mc" data-correcta="c">
             <p class="enunciado"><span class="num-preg">6</span>
-                Respecto de <code>Si</code> y <code>Segun</code> en PSeInt:</p>
+                ¿Qué instrucción toma un dato del teclado?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a6" value="a"> <code>Si</code> evalúa una condición lógica; <code>Segun</code> compara una expresión con varios valores posibles.</label>
-                <label data-op="b"><input type="radio" name="a6" value="b"> <code>Segun</code> solo se usa dentro de bucles.</label>
-                <label data-op="c"><input type="radio" name="a6" value="c"> Son exactamente iguales y siempre se pueden intercambiar.</label>
-                <label data-op="d"><input type="radio" name="a6" value="d"> <code>Si</code> no permite la cláusula <code>Sino</code>.</label>
+                <label data-op="a"><input type="radio" name="a6" value="a"> <code>Escribir</code></label>
+                <label data-op="b"><input type="radio" name="a6" value="b"> <code>Definir</code></label>
+                <label data-op="c"><input type="radio" name="a6" value="c"> <code>Leer</code></label>
+                <label data-op="d"><input type="radio" name="a6" value="d"> <code>Para</code></label>
             </div>
-            <p class="explicacion"><code>Si</code> decide entre dos ramas con una condición; <code>Segun</code> elige entre varios casos de una misma expresión.</p>
+            <p class="explicacion"><code>Leer</code> guarda en una variable el valor que escribe el usuario.</p>
         </article>
 
         <article class="pregunta mc" data-correcta="a">
             <p class="enunciado"><span class="num-preg">7</span>
-                ¿Qué describe mejor a un subproceso o función?</p>
+                ¿Cuánto da la expresión <code>2 + 3 * 2</code>?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a7" value="a"> Un bloque con nombre, que puede recibir datos y reutilizarse desde distintos puntos del programa.</label>
-                <label data-op="b"><input type="radio" name="a7" value="b"> Una variable que nunca cambia.</label>
-                <label data-op="c"><input type="radio" name="a7" value="c"> Un bucle que no termina.</label>
-                <label data-op="d"><input type="radio" name="a7" value="d"> Un tipo de dato para texto.</label>
+                <label data-op="a"><input type="radio" name="a7" value="a"> 8</label>
+                <label data-op="b"><input type="radio" name="a7" value="b"> 10</label>
+                <label data-op="c"><input type="radio" name="a7" value="c"> 7</label>
+                <label data-op="d"><input type="radio" name="a7" value="d"> 12</label>
             </div>
-            <p class="explicacion">Los subprocesos permiten dividir un programa en partes reutilizables y evitar repetir código.</p>
+            <p class="explicacion">Primero se multiplica: 3 × 2 = 6. Después se suma 2: da <strong>8</strong>.</p>
         </article>
 
         <article class="pregunta mc" data-correcta="a">
             <p class="enunciado"><span class="num-preg">8</span>
-                ¿Cómo se declara en PSeInt una variable entera llamada <code>edad</code>?</p>
+                ¿Para qué sirve una estructura repetitiva?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a8" value="a"> <code>Definir edad Como Entero</code></label>
-                <label data-op="b"><input type="radio" name="a8" value="b"> <code>edad = Entero</code></label>
-                <label data-op="c"><input type="radio" name="a8" value="c"> <code>Entero edad</code></label>
-                <label data-op="d"><input type="radio" name="a8" value="d"> <code>Dim edad As Integer</code></label>
+                <label data-op="a"><input type="radio" name="a8" value="a"> Para repetir un bloque de instrucciones varias veces.</label>
+                <label data-op="b"><input type="radio" name="a8" value="b"> Para guardar un solo número.</label>
+                <label data-op="c"><input type="radio" name="a8" value="c"> Para mostrar un mensaje una sola vez.</label>
+                <label data-op="d"><input type="radio" name="a8" value="d"> Para declarar variables.</label>
             </div>
-            <p class="explicacion">La sintaxis de PSeInt es <code>Definir &lt;nombre&gt; Como &lt;tipo&gt;</code>.</p>
+            <p class="explicacion">Las estructuras repetitivas (bucles) repiten instrucciones sin tener que escribirlas de nuevo.</p>
+        </article>
+
+        <article class="pregunta mc" data-correcta="c">
+            <p class="enunciado"><span class="num-preg">9</span>
+                ¿Cuál de estas es una estructura repetitiva?</p>
+            <div class="opciones">
+                <label data-op="a"><input type="radio" name="a9" value="a"> <code>Definir</code></label>
+                <label data-op="b"><input type="radio" name="a9" value="b"> <code>Leer</code></label>
+                <label data-op="c"><input type="radio" name="a9" value="c"> <code>Mientras</code></label>
+                <label data-op="d"><input type="radio" name="a9" value="d"> <code>Escribir</code></label>
+            </div>
+            <p class="explicacion"><code>Mientras</code>, <code>Para</code> y <code>Repetir</code> son estructuras repetitivas.</p>
         </article>
 
         <article class="pregunta mc" data-correcta="a">
-            <p class="enunciado"><span class="num-preg">9</span>
-                Verdadero o falso: un algoritmo es una secuencia finita y ordenada de pasos que permite resolver un problema.</p>
-            <div class="opciones">
-                <label data-op="a"><input type="radio" name="a9" value="a"> Verdadero</label>
-                <label data-op="b"><input type="radio" name="a9" value="b"> Falso</label>
-            </div>
-            <p class="explicacion">Es la definición de algoritmo: finito, ordenado y con pasos bien definidos.</p>
-        </article>
-
-        <article class="pregunta mc" data-correcta="b">
             <p class="enunciado"><span class="num-preg">10</span>
-                Verdadero o falso: en PSeInt, una variable declarada como <code>Entero</code> puede guardar valores con decimales.</p>
+                Verdadero o falso: <code>Mientras</code> repite el bloque mientras la condición sea verdadera.</p>
             <div class="opciones">
                 <label data-op="a"><input type="radio" name="a10" value="a"> Verdadero</label>
                 <label data-op="b"><input type="radio" name="a10" value="b"> Falso</label>
             </div>
-            <p class="explicacion">Falso. Los decimales corresponden al tipo <code>Real</code>; <code>Entero</code> guarda solo números enteros.</p>
+            <p class="explicacion">Verdadero. Repite mientras la condición se cumpla y se detiene cuando pasa a ser falsa.</p>
         </article>
 
-        <article class="pregunta mc" data-correcta="b">
+        <article class="pregunta mc" data-correcta="a">
             <p class="enunciado"><span class="num-preg">11</span>
-                Verdadero o falso: la estructura <code>Mientras ... FinMientras</code> ejecuta el bloque al menos una vez, aunque la condición sea falsa desde el principio.</p>
+                Verdadero o falso: <code>Para</code> se usa cuando sabemos cuántas veces queremos repetir.</p>
             <div class="opciones">
                 <label data-op="a"><input type="radio" name="a11" value="a"> Verdadero</label>
                 <label data-op="b"><input type="radio" name="a11" value="b"> Falso</label>
             </div>
-            <p class="explicacion">Falso. <code>Mientras</code> evalúa la condición antes de entrar. Para garantizar una ejecución se usa <code>Repetir ... Hasta Que</code>.</p>
+            <p class="explicacion">Verdadero. <code>Para</code> es un bucle contado: va desde un valor inicial hasta uno final.</p>
         </article>
 
-        <article class="pregunta mc" data-correcta="a">
+        <article class="pregunta mc" data-correcta="b">
             <p class="enunciado"><span class="num-preg">12</span>
-                Verdadero o falso: los subprocesos permiten dividir un programa en bloques reutilizables.</p>
+                Verdadero o falso: un algoritmo puede tener pasos infinitos y no terminar nunca.</p>
             <div class="opciones">
                 <label data-op="a"><input type="radio" name="a12" value="a"> Verdadero</label>
                 <label data-op="b"><input type="radio" name="a12" value="b"> Falso</label>
             </div>
-            <p class="explicacion">Verdadero: cada subproceso tiene un nombre y puede llamarse cuantas veces se necesite.</p>
+            <p class="explicacion">Falso. Un algoritmo es <strong>finito</strong>: siempre tiene que terminar.</p>
         </article>
     </section>
 
@@ -561,139 +663,105 @@ FinMientras</code></pre>
             <span class="numero-paso">B</span>
             <div>
                 <h2>Predicción de salidas</h2>
-                <p>8 programas · 0,5 puntos cada uno · escribí lo que muestra cada uno.</p>
+                <p>8 programas cortos · 0,5 puntos cada uno · escribí lo que muestra cada uno.</p>
             </div>
         </div>
 
-        <article class="pregunta salida" data-aceptadas="6">
+        <article class="pregunta salida" data-aceptadas="Hola|hola">
             <p class="enunciado"><span class="num-preg">13</span>
                 ¿Qué muestra este programa?</p>
-            <pre><code>Proceso
-    Definir a, b Como Entero
-    a &lt;- 3
-    b &lt;- a * 2
-    Escribir b
-FinProceso</code></pre>
+            <pre><code>Escribir "Hola"</code></pre>
             <label class="campo-salida">Salida:
                 <input type="text" id="b1" autocomplete="off" placeholder="Escribí la salida">
             </label>
-            <p class="explicacion"><code>a</code> vale 3 y <code>b</code> vale 3 × 2 = 6. La salida es <strong>6</strong>.</p>
+            <p class="explicacion"><code>Escribir</code> muestra el texto que está entre comillas: <strong>Hola</strong>.</p>
+        </article>
+
+        <article class="pregunta salida" data-aceptadas="8">
+            <p class="enunciado"><span class="num-preg">14</span>
+                ¿Qué muestra este programa?</p>
+            <pre><code>Escribir 5 + 3</code></pre>
+            <label class="campo-salida">Salida:
+                <input type="text" id="b2" autocomplete="off" placeholder="Escribí la salida">
+            </label>
+            <p class="explicacion">5 + 3 da <strong>8</strong>.</p>
+        </article>
+
+        <article class="pregunta salida" data-aceptadas="6">
+            <p class="enunciado"><span class="num-preg">15</span>
+                ¿Qué muestra este programa?</p>
+            <pre><code>a &lt;- 10
+Escribir a - 4</code></pre>
+            <label class="campo-salida">Salida:
+                <input type="text" id="b3" autocomplete="off" placeholder="Escribí la salida">
+            </label>
+            <p class="explicacion"><code>a</code> vale 10, entonces 10 − 4 = <strong>6</strong>.</p>
         </article>
 
         <article class="pregunta salida" data-aceptadas="Mayor|mayor">
-            <p class="enunciado"><span class="num-preg">14</span>
+            <p class="enunciado"><span class="num-preg">16</span>
                 ¿Qué muestra este programa?</p>
-            <pre><code>Proceso
-    Definir x Como Entero
-    x &lt;- 7
-    Si x &gt; 5 Entonces
-        Escribir "Mayor"
-    Sino
-        Escribir "Menor o igual"
-    FinSi
-FinProceso</code></pre>
+            <pre><code>Si 7 &gt; 5 Entonces
+    Escribir "Mayor"
+Sino
+    Escribir "Menor"
+FinSi</code></pre>
             <label class="campo-salida">Salida:
-                <input type="text" id="b2" autocomplete="off" placeholder="Escribí la salida">
+                <input type="text" id="b4" autocomplete="off" placeholder="Escribí la salida">
             </label>
             <p class="explicacion">7 es mayor que 5, así que se ejecuta la primera rama: <strong>Mayor</strong>.</p>
         </article>
 
         <article class="pregunta salida" data-aceptadas="1 2 3">
-            <p class="enunciado"><span class="num-preg">15</span>
+            <p class="enunciado"><span class="num-preg">17</span>
                 ¿Qué muestra este programa?</p>
-            <pre><code>Proceso
-    Definir i Como Entero
-    i &lt;- 1
-    Mientras i &lt;= 3 Hacer
-        Escribir i
-        i &lt;- i + 1
-    FinMientras
-FinProceso</code></pre>
+            <pre><code>i &lt;- 1
+Mientras i &lt;= 3 Hacer
+    Escribir i
+    i &lt;- i + 1
+FinMientras</code></pre>
             <label class="campo-salida">Salida:
-                <input type="text" id="b3" autocomplete="off" placeholder="Separá los valores con espacios">
+                <input type="text" id="b5" autocomplete="off" placeholder="Separá los valores con espacios">
             </label>
-            <p class="explicacion">El bucle escribe 1, 2 y 3; cuando <code>i</code> llega a 4 se detiene. La salida es <strong>1 2 3</strong> (uno por línea).</p>
+            <p class="explicacion">El <code>Mientras</code> escribe 1, 2 y 3; cuando <code>i</code> llega a 4 se detiene: <strong>1 2 3</strong>.</p>
+        </article>
+
+        <article class="pregunta salida" data-aceptadas="3 2 1">
+            <p class="enunciado"><span class="num-preg">18</span>
+                ¿Qué muestra este programa?</p>
+            <pre><code>Para i &lt;- 3 Hasta 1 Con Paso -1 Hacer
+    Escribir i
+FinPara</code></pre>
+            <label class="campo-salida">Salida:
+                <input type="text" id="b6" autocomplete="off" placeholder="Separá los valores con espacios">
+            </label>
+            <p class="explicacion">Empieza en 3 y baja de uno en uno hasta 1: <strong>3 2 1</strong>.</p>
         </article>
 
         <article class="pregunta salida" data-aceptadas="2 4 6">
-            <p class="enunciado"><span class="num-preg">16</span>
+            <p class="enunciado"><span class="num-preg">19</span>
                 ¿Qué muestra este programa?</p>
-            <pre><code>Proceso
-    Definir i Como Entero
-    Para i &lt;- 2 Hasta 6 Con Paso 2 Hacer
-        Escribir i
-    FinPara
-FinProceso</code></pre>
+            <pre><code>Para i &lt;- 2 Hasta 6 Con Paso 2 Hacer
+    Escribir i
+FinPara</code></pre>
             <label class="campo-salida">Salida:
-                <input type="text" id="b4" autocomplete="off" placeholder="Separá los valores con espacios">
+                <input type="text" id="b7" autocomplete="off" placeholder="Separá los valores con espacios">
             </label>
-            <p class="explicacion">El <code>Para</code> va de 2 a 6 de dos en dos: <strong>2 4 6</strong>.</p>
+            <p class="explicacion">Va de 2 a 6 de dos en dos: <strong>2 4 6</strong>.</p>
         </article>
 
         <article class="pregunta salida" data-aceptadas="10">
-            <p class="enunciado"><span class="num-preg">17</span>
-                ¿Qué muestra este programa?</p>
-            <pre><code>Proceso
-    Definir i, suma Como Entero
-    suma &lt;- 0
-    Para i &lt;- 1 Hasta 4 Hacer
-        suma &lt;- suma + i
-    FinPara
-    Escribir suma
-FinProceso</code></pre>
-            <label class="campo-salida">Salida:
-                <input type="text" id="b5" autocomplete="off" placeholder="Escribí la salida">
-            </label>
-            <p class="explicacion">Es un acumulador: 0 + 1 + 2 + 3 + 4 = <strong>10</strong>.</p>
-        </article>
-
-        <article class="pregunta salida" data-aceptadas="25">
-            <p class="enunciado"><span class="num-preg">18</span>
-                ¿Qué muestra este programa si el usuario ingresa <code>5</code>?</p>
-            <pre><code>Proceso
-    Definir n Como Entero
-    Leer n
-    Escribir n * n
-FinProceso</code></pre>
-            <label class="campo-salida">Salida:
-                <input type="text" id="b6" autocomplete="off" placeholder="Escribí la salida">
-            </label>
-            <p class="explicacion">Con <code>n = 5</code>, <code>n * n</code> da <strong>25</strong>.</p>
-        </article>
-
-        <article class="pregunta salida" data-aceptadas="Impar|impar">
-            <p class="enunciado"><span class="num-preg">19</span>
-                ¿Qué muestra este programa?</p>
-            <pre><code>Proceso
-    Definir n Como Entero
-    n &lt;- 9
-    Si n mod 2 = 0 Entonces
-        Escribir "Par"
-    Sino
-        Escribir "Impar"
-    FinSi
-FinProceso</code></pre>
-            <label class="campo-salida">Salida:
-                <input type="text" id="b7" autocomplete="off" placeholder="Escribí la salida">
-            </label>
-            <p class="explicacion">9 mod 2 da 1, no es 0, así que se ejecuta el <code>Sino</code>: <strong>Impar</strong>.</p>
-        </article>
-
-        <article class="pregunta salida" data-aceptadas="20">
             <p class="enunciado"><span class="num-preg">20</span>
                 ¿Qué muestra este programa?</p>
-            <pre><code>Proceso
-    Definir v Como Entero
-    Dimension v[3]
-    v[1] &lt;- 10
-    v[2] &lt;- 20
-    v[3] &lt;- 30
-    Escribir v[2]
-FinProceso</code></pre>
+            <pre><code>suma &lt;- 0
+Para i &lt;- 1 Hasta 4 Hacer
+    suma &lt;- suma + i
+FinPara
+Escribir suma</code></pre>
             <label class="campo-salida">Salida:
                 <input type="text" id="b8" autocomplete="off" placeholder="Escribí la salida">
             </label>
-            <p class="explicacion">Los arreglos empiezan en la posición 1, así que <code>v[2]</code> guarda <strong>20</strong>.</p>
+            <p class="explicacion">Suma 1 + 2 + 3 + 4 = <strong>10</strong>.</p>
         </article>
     </section>
 
@@ -727,7 +795,7 @@ FinProceso</code></pre>
     </section>
 
     <footer>
-        <p>Evaluación de repaso · Conceptos generales y PSeInt · 10 puntos</p>
+        <p>Evaluación de repaso · Algoritmos, programas y PSeInt · 10 puntos</p>
     </footer>
 
 </main>

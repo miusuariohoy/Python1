@@ -7,7 +7,7 @@
 
 window.CONFIG.EXAMEN = {
     id: 'repaso-antiguos',
-    titulo: 'Evaluación de repaso · Conceptos generales y PSeInt',
+    titulo: 'Evaluación de repaso · Algoritmos, programas y PSeInt',
     materia: 'Programación'
 };
 
