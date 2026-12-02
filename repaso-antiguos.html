@@ -414,7 +414,7 @@ FinPara</code></pre>
             <span class="numero-paso">3</span>
             <div>
                 <h2>Evaluación con clave</h2>
-                <p>20 consignas fáciles · 10 puntos · 12 de opción múltiple (incluye Verdadero/Falso) y 8 salidas.</p>
+                <p>20 consignas fáciles · 10 puntos · 13 de opción múltiple (incluye Verdadero/Falso) y 7 respuestas cortas.</p>
             </div>
         </div>
         <div class="tarjeta">
@@ -459,7 +459,7 @@ FinPara</code></pre>
         </p>
         <div class="nav-rapida">
             <a href="#parte-a" class="btn-enlace">Parte A · Opción múltiple y V/F</a>
-            <a href="#parte-b" class="btn-enlace">Parte B · Salidas</a>
+            <a href="#parte-b" class="btn-enlace">Parte B · Salidas y comprensión</a>
             <a href="#resultado" class="btn-enlace">Resultado</a>
         </div>
     </div>
@@ -473,7 +473,7 @@ FinPara</code></pre>
             <ul>
                 <li>Leé cada consigna con atención y respondé <strong>todas</strong> las preguntas.</li>
                 <li>En la <strong>Parte A</strong> marcá una sola opción por pregunta (también en Verdadero/Falso).</li>
-                <li>En la <strong>Parte B</strong> escribí la salida exacta. Si son varios valores, separalos con espacios.</li>
+                <li>En la <strong>Parte B</strong> escribí la salida exacta o una respuesta corta (por ejemplo, un número o una palabra).</li>
                 <li>Las consignas son sencillas: si leíste los temas, las podés resolver.</li>
                 <li>Podés realizar la evaluación <strong>más de una vez</strong>. Cada envío queda registrado.</li>
                 <li>Al corregir, la <strong>nota y la corrección</strong> se guardan automáticamente en el informe del docente.</li>
@@ -482,8 +482,8 @@ FinPara</code></pre>
             <table class="tabla-puntos">
                 <thead><tr><th>Parte</th><th>Consigna</th><th>Puntos</th></tr></thead>
                 <tbody>
-                    <tr><td>A</td><td>12 de opción múltiple y Verdadero/Falso (0,5 cada una)</td><td>6</td></tr>
-                    <tr><td>B</td><td>8 predicciones de salida (0,5 cada una)</td><td>4</td></tr>
+                    <tr><td>A</td><td>13 de opción múltiple y Verdadero/Falso (0,5 cada una)</td><td>6,5</td></tr>
+                    <tr><td>B</td><td>7 respuestas cortas (0,5 cada una)</td><td>3,5</td></tr>
                     <tr><td colspan="2"><strong>Total</strong></td><td><strong>10</strong></td></tr>
                 </tbody>
             </table>
@@ -514,7 +514,7 @@ FinPara</code></pre>
             <span class="numero-paso">A</span>
             <div>
                 <h2>Opción múltiple y Verdadero/Falso</h2>
-                <p>12 preguntas básicas · 0,5 puntos cada una · marcá una sola respuesta.</p>
+                <p>13 preguntas básicas · 0,5 puntos cada una · marcá una sola respuesta.</p>
             </div>
         </div>
 
@@ -590,16 +590,16 @@ FinPara</code></pre>
             <p class="explicacion"><code>Leer</code> guarda en una variable el valor que escribe el usuario.</p>
         </article>
 
-        <article class="pregunta mc" data-correcta="a">
+        <article class="pregunta mc" data-correcta="c">
             <p class="enunciado"><span class="num-preg">7</span>
-                ¿Cuánto da la expresión <code>2 + 3 * 2</code>?</p>
+                Si <code>a &lt;- 5</code> y después <code>b &lt;- a + 3</code>, ¿cuánto vale <code>b</code>?</p>
             <div class="opciones">
-                <label data-op="a"><input type="radio" name="a7" value="a"> 8</label>
-                <label data-op="b"><input type="radio" name="a7" value="b"> 10</label>
-                <label data-op="c"><input type="radio" name="a7" value="c"> 7</label>
-                <label data-op="d"><input type="radio" name="a7" value="d"> 12</label>
+                <label data-op="a"><input type="radio" name="a7" value="a"> 5</label>
+                <label data-op="b"><input type="radio" name="a7" value="b"> 3</label>
+                <label data-op="c"><input type="radio" name="a7" value="c"> 8</label>
+                <label data-op="d"><input type="radio" name="a7" value="d"> 53</label>
             </div>
-            <p class="explicacion">Primero se multiplica: 3 × 2 = 6. Después se suma 2: da <strong>8</strong>.</p>
+            <p class="explicacion"><code>a</code> vale 5, entonces <code>b</code> vale 5 + 3 = <strong>8</strong>.</p>
         </article>
 
         <article class="pregunta mc" data-correcta="a">
@@ -655,6 +655,18 @@ FinPara</code></pre>
             </div>
             <p class="explicacion">Falso. Un algoritmo es <strong>finito</strong>: siempre tiene que terminar.</p>
         </article>
+
+        <article class="pregunta mc" data-correcta="b">
+            <p class="enunciado"><span class="num-preg">13</span>
+                ¿Qué tipo de dato conviene para guardar <code>3.5</code>?</p>
+            <div class="opciones">
+                <label data-op="a"><input type="radio" name="a13" value="a"> <code>Entero</code></label>
+                <label data-op="b"><input type="radio" name="a13" value="b"> <code>Real</code></label>
+                <label data-op="c"><input type="radio" name="a13" value="c"> <code>Cadena</code></label>
+                <label data-op="d"><input type="radio" name="a13" value="d"> <code>Logico</code></label>
+            </div>
+            <p class="explicacion"><code>Real</code> guarda números con decimales; <code>Entero</code> solo números sin decimales.</p>
+        </article>
     </section>
 
     <!-- ================= PARTE B ================= -->
@@ -662,13 +674,13 @@ FinPara</code></pre>
         <div class="encabezado-seccion">
             <span class="numero-paso">B</span>
             <div>
-                <h2>Predicción de salidas</h2>
-                <p>8 programas cortos · 0,5 puntos cada uno · escribí lo que muestra cada uno.</p>
+                <h2>Salidas y comprensión de programas</h2>
+                <p>7 preguntas cortas · 0,5 puntos cada uno · escribí la salida o la respuesta.</p>
             </div>
         </div>
 
         <article class="pregunta salida" data-aceptadas="Hola|hola">
-            <p class="enunciado"><span class="num-preg">13</span>
+            <p class="enunciado"><span class="num-preg">14</span>
                 ¿Qué muestra este programa?</p>
             <pre><code>Escribir "Hola"</code></pre>
             <label class="campo-salida">Salida:
@@ -678,7 +690,7 @@ FinPara</code></pre>
         </article>
 
         <article class="pregunta salida" data-aceptadas="8">
-            <p class="enunciado"><span class="num-preg">14</span>
+            <p class="enunciado"><span class="num-preg">15</span>
                 ¿Qué muestra este programa?</p>
             <pre><code>Escribir 5 + 3</code></pre>
             <label class="campo-salida">Salida:
@@ -688,7 +700,7 @@ FinPara</code></pre>
         </article>
 
         <article class="pregunta salida" data-aceptadas="6">
-            <p class="enunciado"><span class="num-preg">15</span>
+            <p class="enunciado"><span class="num-preg">16</span>
                 ¿Qué muestra este programa?</p>
             <pre><code>a &lt;- 10
 Escribir a - 4</code></pre>
@@ -699,7 +711,7 @@ Escribir a - 4</code></pre>
         </article>
 
         <article class="pregunta salida" data-aceptadas="Mayor|mayor">
-            <p class="enunciado"><span class="num-preg">16</span>
+            <p class="enunciado"><span class="num-preg">17</span>
                 ¿Qué muestra este programa?</p>
             <pre><code>Si 7 &gt; 5 Entonces
     Escribir "Mayor"
@@ -712,42 +724,30 @@ FinSi</code></pre>
             <p class="explicacion">7 es mayor que 5, así que se ejecuta la primera rama: <strong>Mayor</strong>.</p>
         </article>
 
-        <article class="pregunta salida" data-aceptadas="1 2 3">
-            <p class="enunciado"><span class="num-preg">17</span>
-                ¿Qué muestra este programa?</p>
+        <article class="pregunta salida" data-aceptadas="un contador|contador|una variable|variable|variable contador|una variable contador|variable de control|una variable de control">
+            <p class="enunciado"><span class="num-preg">18</span>
+                En este programa, ¿qué es <code>i</code>?</p>
             <pre><code>i &lt;- 1
 Mientras i &lt;= 3 Hacer
     Escribir i
     i &lt;- i + 1
 FinMientras</code></pre>
-            <label class="campo-salida">Salida:
-                <input type="text" id="b5" autocomplete="off" placeholder="Separá los valores con espacios">
+            <label class="campo-salida">Respuesta:
+                <input type="text" id="b5" autocomplete="off" placeholder="Ej.: un contador">
             </label>
-            <p class="explicacion">El <code>Mientras</code> escribe 1, 2 y 3; cuando <code>i</code> llega a 4 se detiene: <strong>1 2 3</strong>.</p>
+            <p class="explicacion"><code>i</code> es una <strong>variable contador</strong>: empieza en 1, aumenta de uno en uno y controla cuántas veces se repite el bucle.</p>
         </article>
 
-        <article class="pregunta salida" data-aceptadas="3 2 1">
-            <p class="enunciado"><span class="num-preg">18</span>
-                ¿Qué muestra este programa?</p>
+        <article class="pregunta salida" data-aceptadas="3|tres">
+            <p class="enunciado"><span class="num-preg">19</span>
+                ¿Cuántas veces repite el bloque este programa?</p>
             <pre><code>Para i &lt;- 3 Hasta 1 Con Paso -1 Hacer
     Escribir i
 FinPara</code></pre>
-            <label class="campo-salida">Salida:
-                <input type="text" id="b6" autocomplete="off" placeholder="Separá los valores con espacios">
+            <label class="campo-salida">Respuesta:
+                <input type="text" id="b6" autocomplete="off" placeholder="Escribí un número">
             </label>
-            <p class="explicacion">Empieza en 3 y baja de uno en uno hasta 1: <strong>3 2 1</strong>.</p>
-        </article>
-
-        <article class="pregunta salida" data-aceptadas="2 4 6">
-            <p class="enunciado"><span class="num-preg">19</span>
-                ¿Qué muestra este programa?</p>
-            <pre><code>Para i &lt;- 2 Hasta 6 Con Paso 2 Hacer
-    Escribir i
-FinPara</code></pre>
-            <label class="campo-salida">Salida:
-                <input type="text" id="b7" autocomplete="off" placeholder="Separá los valores con espacios">
-            </label>
-            <p class="explicacion">Va de 2 a 6 de dos en dos: <strong>2 4 6</strong>.</p>
+            <p class="explicacion">Repite <strong>3 veces</strong>: con <code>i</code> igual a 3, 2 y 1.</p>
         </article>
 
         <article class="pregunta salida" data-aceptadas="10">
@@ -779,8 +779,8 @@ Escribir suma</code></pre>
         <div class="barra"><div class="barra-fill" id="barra-fill"></div></div>
         <p id="mensaje">Corregí la evaluación para ver tu puntaje.</p>
         <div class="desglose">
-            <span>Parte A: <b id="puntos-a">0</b> / 6</span>
-            <span>Parte B: <b id="puntos-b">0</b> / 4</span>
+            <span>Parte A: <b id="puntos-a">0</b> / 6,5</span>
+            <span>Parte B: <b id="puntos-b">0</b> / 3,5</span>
             <span>Parte C: <b id="puntos-c">0</b> / 0</span>
         </div>
         <div class="resumen-errores" id="resumen-errores"></div>

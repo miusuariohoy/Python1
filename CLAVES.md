@@ -33,8 +33,8 @@ Todas mantienen **11 consignas y 10 puntos**:
 | B | 4 predicciones de salida (0,5 cada una) | 2 |
 | C | 2 ejercicios de código cortos y sencillos (1,5 cada uno) | 3 |
 
-**Excepción:** `repaso-antiguos.html` tiene **20 consignas y 10 puntos**: 12 de opción
-múltiple y Verdadero/Falso (0,5 cada una = 6) y 8 salidas (0,5 cada una = 4), sin
+**Excepción:** `repaso-antiguos.html` tiene **20 consignas y 10 puntos**: 13 de opción
+múltiple y Verdadero/Falso (0,5 cada una = 6,5) y 7 respuestas cortas (0,5 cada una = 3,5), sin
 ejercicios de código. En esa misma página están los temas y una ejercitación previa
 que se corrige localmente, sin clave y sin enviar nada.
 
