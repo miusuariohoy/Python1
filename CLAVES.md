@@ -14,7 +14,7 @@ copias entregadas en el repo `inform`) está al principio de `inform/README.md`.
 | 6 | Tercera evaluación · Parte 2 (tema 19) | `tercera2-evaluacion.html` | `config-tercera2.js` | `aH2jb8adig` | `python-2-tercera` |
 | 7 | Evaluación Final (Parte 1) | `evaluacion.html` | `config.js` | `665R62mEXE` | `python-1` |
 | 8 | Recuperatorio de Evaluación Final | `recuperatorio.html` | `config-recuperatorio1.js` | `cQmEMIGqZr` | `python-1-recu` |
-| 9 | Repaso para alumnos antiguos (temas + ejercitación + evaluación) | `repaso-antiguos.html` | `config-repaso-antiguos.js` | `R3P4S2026A` | `repaso-antiguos` |
+| 9 | Repaso para alumnos antiguos ([repo `previas`](https://miusuariohoy.github.io/previas/)) | `repaso-antiguos.html` | `config-repaso-antiguos.js` | `proprevias` | `repaso-antiguos` |
 
 ## Evaluaciones de otras materias
 

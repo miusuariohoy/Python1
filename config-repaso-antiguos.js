@@ -12,7 +12,7 @@ window.CONFIG.EXAMEN = {
 };
 
 /* Clave de acceso propia de esta evaluación. */
-window.CONFIG.CLAVE_ACCESO = 'R3P4S2026A';
+window.CONFIG.CLAVE_ACCESO = 'proprevias';
 
 /* 13 opción múltiple (incluye 4 de Verdadero/Falso) a 0,5 puntos = 6,5. */
 window.CONFIG.PUNTOS_POR_MC = 0.5;

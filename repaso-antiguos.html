@@ -646,14 +646,14 @@ FinPara</code></pre>
             <p class="explicacion">Verdadero. <code>Para</code> es un bucle contado: va desde un valor inicial hasta uno final.</p>
         </article>
 
-        <article class="pregunta mc" data-correcta="b">
+        <article class="pregunta mc" data-correcta="a">
             <p class="enunciado"><span class="num-preg">12</span>
-                Verdadero o falso: un algoritmo puede tener pasos infinitos y no terminar nunca.</p>
+                Verdadero o falso: un programa es un algoritmo escrito en un lenguaje que la computadora puede ejecutar.</p>
             <div class="opciones">
                 <label data-op="a"><input type="radio" name="a12" value="a"> Verdadero</label>
                 <label data-op="b"><input type="radio" name="a12" value="b"> Falso</label>
             </div>
-            <p class="explicacion">Falso. Un algoritmo es <strong>finito</strong>: siempre tiene que terminar.</p>
+            <p class="explicacion">Verdadero. El programa es el algoritmo traducido a un lenguaje que la máquina entiende y ejecuta.</p>
         </article>
 
         <article class="pregunta mc" data-correcta="b">
@@ -750,18 +750,18 @@ FinPara</code></pre>
             <p class="explicacion">Repite <strong>3 veces</strong>: con <code>i</code> igual a 3, 2 y 1.</p>
         </article>
 
-        <article class="pregunta salida" data-aceptadas="10">
+        <article class="pregunta salida" data-aceptadas="1 2 3">
             <p class="enunciado"><span class="num-preg">20</span>
                 ¿Qué muestra este programa?</p>
-            <pre><code>suma &lt;- 0
-Para i &lt;- 1 Hasta 4 Hacer
-    suma &lt;- suma + i
-FinPara
-Escribir suma</code></pre>
+            <pre><code>i &lt;- 1
+Repetir
+    Escribir i
+    i &lt;- i + 1
+Hasta Que i &gt; 3</code></pre>
             <label class="campo-salida">Salida:
-                <input type="text" id="b8" autocomplete="off" placeholder="Escribí la salida">
+                <input type="text" id="b8" autocomplete="off" placeholder="Separá los valores con espacios">
             </label>
-            <p class="explicacion">Suma 1 + 2 + 3 + 4 = <strong>10</strong>.</p>
+            <p class="explicacion"><code>Repetir</code> ejecuta y después revisa la condición: escribe <strong>1 2 3</strong> y termina cuando <code>i</code> vale 4.</p>
         </article>
     </section>
 
